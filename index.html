@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy RAKSHA BANDHAN BABU</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      width: 100vw;
+      height: 100vh;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.8s ease-in-out;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      color: #fff;
+      text-shadow: 1px 1px 4px #000;
+      margin-bottom: 20px;
+    }
+
+    p, .typing-text {
+      font-size: 1.2em;
+      color: #fff;
+      max-width: 90%;
+      text-shadow: 1px 1px 3px #000;
+    }
+
+    .nav-buttons {
+      margin-top: 30px;
+    }
+
+    button {
+      background: #2979ff;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      margin: 10px;
+      font-size: 1em;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #1565c0;
+    }
+
+    audio {
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.8em; }
+      p, .typing-text { font-size: 1em; }
+      button { font-size: 0.9em; padding: 8px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="slide" style="background-image: url('PHOTO1.jpg');" id="slide1">
+    <h1>Happy Raksha Bandhan babuuu!</h1>
+    <p>You are not just a brother but also a bestfriend — you're the best brother in universe. </p>
+    <div class="nav-buttons">
+      <button onclick="nextSlide()">Next ➡️</button>
+    </div>
+  </div>
+
+  <div class="slide" style="background-image: url('PHOTO2.jpg'); transform: translateX(100vw);" id="slide2">
+    <h1>Best Memories</h1>
+    <p>My Mood refresher. Thanks for being there — always.</p>
+    <div class="nav-buttons">
+      <button onclick="prevSlide()">⬅️ Back</button>
+      <button onclick="nextSlide()">Next ➡️</button>
+    </div>
+  </div>
+
+  <div class="slide" style="background-image: url('PHOTO3.jpg'); transform: translateX(200vw);" id="slide3">
+    <h1>I’m Sorry yaar</h1>
+    <p>For hurting you or making you upset, I’m truly sorry be.</p>
+    <div class="nav-buttons">
+      <button onclick="prevSlide()">⬅️ Back</button>
+      <button onclick="nextSlide()">Next ➡️</button>
+    </div>
+  </div>
+
+  <div class="slide" style="background-image: url('PHOTO4.jpg'); transform: translateX(300vw);" id="slide4">
+    <h1>I LOVE YOU</h1>
+    <p>mere chotke bhai sahab...Achhe se Padhai karoo.</p>
+    <div class="nav-buttons">
+      <button onclick="prevSlide()">⬅️ Back</button>
+      <button onclick="nextSlide()">Next ➡️</button>
+    </div>
+  </div>
+
+  <div class="slide" style="background-image: url('PHOTO5.jpg'); transform: translateX(300vw);" id="slide4">
+    <h1>Kaisa laga bta</h1>
+    <p>mera budget pe yahi hua.</p>
+    <div class="nav-buttons">
+      <button onclick="prevSlide()">⬅️ Back</button>
+      <button onclick="nextSlide()">Next ➡️</button>
+    </div>
+  </div>
+
+  <div class="slide" style="background: linear-gradient(#e0f7fa, #80deea); transform: translateX(400vw);" id="slide5">
+    <h1>One Last Thing...</h1>
+    <p class="typing-text" id="final-message"></p>
+    <div class="nav-buttons">
+      <button onclick="prevSlide()">⬅️ Back</button>
+    </div>
+    <canvas id="confetti-canvas" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;"></canvas>
+  </div>
+</div>
+
+<audio id="bg-music" autoplay loop>
+  <source src="rakhisong.mp3" type="audio/mpeg" />
+</audio>
+
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll(".slide");
+
+  function updateSlides() {
+    slides.forEach((slide, index) => {
+      slide.style.transform = `translateX(${(index - currentSlide) * 100}vw)`;
+    });
+
+    if (currentSlide === 5) {
+      startTyping();
+      launchConfetti();
+    }
+  }
+
+  function nextSlide() {
+    if (currentSlide < slides.length - 1) {
+      currentSlide++;
+      updateSlides();
+    }
+  }
+
+  function prevSlide() {
+    if (currentSlide > 0) {
+      currentSlide--;
+      updateSlides();
+    }
+  }
+
+  // Typing effect
+  let messageTyped = false;
+  function startTyping() {
+    if (messageTyped) return;
+    messageTyped = true;
+    const message = "This page is just a small gesture to show how much I value you. Happy Friendship Day!";
+    const output = document.getElementById("final-message");
+    let i = 0;
+    const interval = setInterval(() => {
+      output.textContent += message[i];
+      i++;
+      if (i === message.length) clearInterval(interval);
+    }, 50);
+  }
+
+  // Confetti
+  function launchConfetti() {
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    for (let i = 0; i < 100; i++) {
+      particles.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 6 + 4,
+        d: Math.random() * 100,
+        color: `hsl(${Math.random() * 360}, 100%, 50%)`,
+        tilt: Math.floor(Math.random() * 10) - 10
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.fillStyle = p.color;
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2, false);
+        ctx.fill();
+      });
+      update();
+    }
+
+    function update() {
+      particles.forEach(p => {
+        p.y += Math.cos(p.d) + 1;
+        p.x += Math.sin(p.d);
+        if (p.y > canvas.height) {
+          p.y = 0;
+          p.x = Math.random() * canvas.width;
+        }
+      });
+    }
+
+    function animate() {
+      draw();
+      requestAnimationFrame(animate);
+    }
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    animate();
+  }
+
+  // Music autoplay + fallback
+  const bgMusic = document.getElementById("bg-music");
+
+  window.addEventListener('load', () => {
+    const tryPlay = bgMusic.play();
+    if (tryPlay !== undefined) {
+      tryPlay.catch(() => {
+        console.log("Autoplay blocked. Waiting for user interaction.");
+      });
+    }
+  });
+
+  document.body.addEventListener('click', () => {
+    bgMusic.play().catch(() => {});
+  });
+
+  document.body.addEventListener('touchstart', () => {
+    bgMusic.play().catch(() => {});
+  });
+</script>
+
+</body>
+</html>
